@@ -1,0 +1,18 @@
+name: Unpack zip
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -q -o CameraCloudX-v0.4.0.zip
+          rsync -a --exclude '.github' CameraCloudX/ ./
+          rm -rf CameraCloudX CameraCloudX-v0.4.0.zip
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add -A
+          git commit -m "Unpack project v0.4.0"
+          git push
